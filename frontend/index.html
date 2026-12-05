@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindTrack AI | Student Mental Health Score Prediction</title>
+  <meta name="description" content="MindTrack AI uses machine learning to predict a student's mental health score from social media usage, academic routine and lifestyle." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#prediction">Skip to prediction form</a>
+
+  <!-- ============ A. NAVIGATION ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand" aria-label="MindTrack AI home">
+        <img src="assets/images/logo.svg" alt="" width="36" height="36" />
+        <span>MindTrack <b>AI</b></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#prediction" class="nav-link">Prediction</a>
+        <a href="#about" class="nav-link">About Model</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ B. HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Machine Learning Powered</span>
+          <h1>Understand Your <span class="gradient-text">Digital Lifestyle</span></h1>
+          <p>Analyze how your social media habits, academic routine, and lifestyle influence your predicted mental health score using Machine Learning.</p>
+          <div class="hero__actions">
+            <a href="#prediction" class="btn btn--primary btn--lg">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#about" class="btn btn--ghost btn--lg">About the Model</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>12</strong><span>Input factors</span></li>
+            <li><strong>4</strong><span>Simple steps</span></li>
+            <li><strong>1</strong><span>Predicted score</span></li>
+          </ul>
+        </div>
+        <div class="hero__visual">
+          <img src="assets/images/hero-illustration.svg" alt="Abstract illustration of an AI analytics dashboard" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ C. PREDICTION FORM ============ -->
+    <section class="section" id="prediction">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Prediction</span>
+          <h2>Get your predicted score</h2>
+          <p>Fill in the four sections below. All fields are required.</p>
+        </header>
+
+        <form id="predictForm" class="form" novalidate autocomplete="off">
+
+          <!-- Section 1 -->
+          <fieldset class="card form-section">
+            <legend class="form-section__title"><span class="step-badge">1</span><i class="fa-solid fa-user"></i> Personal Information</legend>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 22" required inputmode="numeric" />
+                <small class="hint">Whole number between 10 and 100.</small>
+                <small class="error" data-error-for="age" role="alert"></small>
+              </div>
+
+              <div class="field">
+                <span class="label" id="genderLabel">Gender</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="genderLabel">
+                  <label><input type="radio" name="gender" value="Male" required /><span><i class="fa-solid fa-mars"></i> Male</span></label>
+                  <label><input type="radio" name="gender" value="Female" /><span><i class="fa-solid fa-venus"></i> Female</span></label>
+                </div>
+                <small class="hint">Options match the model's training data.</small>
+                <small class="error" data-error-for="gender" role="alert"></small>
+              </div>
+
+              <div class="field">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                  <option value="" selected disabled>Select your country</option>
+                </select>
+                <small class="hint">Countries the model hasn't seen are grouped as "Other".</small>
+                <small class="error" data-error-for="country" role="alert"></small>
+              </div>
+
+              <div class="field">
+                <label for="academic_level">Academic Level</label>
+                <select id="academic_level" name="academic_level" required>
+                  <option value="" selected disabled>Select academic level</option>
+                  <option value="High School">High School</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Graduate">Graduate</option>
+                </select>
+                <small class="hint">Your current level of study.</small>
+                <small class="error" data-error-for="academic_level" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 2 -->
+          <fieldset class="card form-section">
+            <legend class="form-section__title"><span class="step-badge">2</span><i class="fa-solid fa-mobile-screen-button"></i> Social Media Usage</legend>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="most_used_platform">Most Used Platform</label>
+                <select id="most_used_platform" name="most_used_platform" required>
+                  <option value="" selected disabled>Select a platform</option>
+                  <option>Facebook</option><option>LinkedIn</option><option>Instagram</option>
+                  <option>Snapchat</option><option>Twitter</option><option>YouTube</option>
+                  <option>TikTok</option><option>LINE</option><option>KakaoTalk</option>
+                  <option>VKontakte</option><option>WhatsApp</option><option>WeChat</option>
+                </select>
+                <small class="hint">The platform you spend the most time on.</small>
+                <small class="error" data-error-for="most_used_platform" role="alert"></small>
+              </div>
+
+              <div class="field">
+                <label for="purpose_of_use">Purpose of Use</label>
+                <select id="purpose_of_use" name="purpose_of_use" required>
+                  <option value="" selected disabled>Select a purpose</option>
+                  <option>Networking</option><option>Education</option>
+                  <option>Entertainment</option><option>News</option>
+                </select>
+                <small class="hint">Your main reason for using social media.</small>
+                <small class="error" data-error-for="purpose_of_use" role="alert"></small>
+              </div>
+
+              <div class="field">
+                <label for="avg_daily_usage_hours">Average Daily Usage (hours)</label>
+                <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="e.g. 5.5" required inputmode="decimal" />
+                <small class="hint">Total hours per day, between 0 and 24.</small>
+                <small class="error" data-error-for="avg_daily_usage_hours" role="alert"></small>
+              </div>
+
+              <div class="field">
+                <label for="daily_unlocks">Daily Phone Unlocks</label>
+                <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="e.g. 50" required inputmode="numeric" />
+                <small class="hint">How many times you unlock your phone per day (0 or more).</small>
+                <small class="error" data-error-for="daily_unlocks" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 3 -->
+          <fieldset class="card form-section">
+            <legend class="form-section__title"><span class="step-badge">3</span><i class="fa-solid fa-heart-pulse"></i> Lifestyle Information</legend>
+            <div class="grid grid--3">
+              <div class="field">
+                <label for="study_hours">Study Hours</label>
+                <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="e.g. 4" required inputmode="decimal" />
+                <small class="hint">Hours per day, 0 to 24.</small>
+                <small class="error" data-error-for="study_hours" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="physical_activity_hours">Physical Activity Hours</label>
+                <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="e.g. 1" required inputmode="decimal" />
+                <small class="hint">Exercise or sport, per day.</small>
+                <small class="error" data-error-for="physical_activity_hours" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="sleep_hours_per_night">Sleep Hours Per Night</label>
+                <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="e.g. 7" required inputmode="decimal" />
+                <small class="hint">Average hours of sleep.</small>
+                <small class="error" data-error-for="sleep_hours_per_night" role="alert"></small>
+              </div>
+            </div>
+            <small class="error error--group" data-error-for="lifestyle_total" role="alert"></small>
+          </fieldset>
+
+          <!-- Section 4 -->
+          <fieldset class="card form-section">
+            <legend class="form-section__title"><span class="step-badge">4</span><i class="fa-solid fa-brain"></i> Stress Information</legend>
+            <div class="field">
+              <span class="label" id="stressLabel">Stress Level</span>
+              <div class="segmented segmented--4" role="radiogroup" aria-labelledby="stressLabel">
+                <label><input type="radio" name="stress_level" value="Low" required /><span>Low</span></label>
+                <label><input type="radio" name="stress_level" value="Medium" /><span>Medium</span></label>
+                <label><input type="radio" name="stress_level" value="High" /><span>High</span></label>
+                <label><input type="radio" name="stress_level" value="Very High" /><span>Very High</span></label>
+              </div>
+              <small class="hint">How would you rate your typical stress level?</small>
+              <small class="error" data-error-for="stress_level" role="alert"></small>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset Form</button>
+            <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+              <span class="btn__spinner" aria-hidden="true"></span>
+              <span class="btn__label"><i class="fa-solid fa-bolt"></i> Submit Prediction</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- ============ D. RESULT ============ -->
+        <div class="result" id="result" hidden aria-live="polite">
+          <div class="card result__card">
+            <span class="eyebrow">Model output</span>
+            <h3>Predicted Mental Health Score</h3>
+
+            <div class="gauge" role="img" id="gauge" aria-label="Predicted score gauge">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#5b9bff" />
+                    <stop offset="1" stop-color="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+                <circle class="gauge__track" cx="100" cy="100" r="86" />
+                <circle class="gauge__bar" id="gaugeBar" cx="100" cy="100" r="86" />
+              </svg>
+              <div class="gauge__value">
+                <span id="scoreValue">0.00</span>
+                <small>score</small>
+              </div>
+            </div>
+
+            <p class="result__note">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>This score is a machine learning model prediction based on the information you entered. It is <strong>not a clinical assessment</strong> or medical advice. The ring is a visual indicator only.</span>
+            </p>
+
+            <button type="button" class="btn btn--primary" id="againBtn"><i class="fa-solid fa-arrow-rotate-right"></i> Predict Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT MODEL ============ -->
+    <section class="section section--tint" id="about">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">About Model</span>
+          <h2>How MindTrack AI works</h2>
+          <p>A machine learning regression model, served through a FastAPI backend, estimates a numerical mental health score from the details you provide.</p>
+        </header>
+
+        <div class="grid grid--3 features">
+          <article class="card feature">
+            <div class="feature__icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3>12 input features</h3>
+            <p>Age, gender, country, academic level, platform, purpose of use, daily usage, unlocks, study, activity, sleep and stress level.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3>Regression model</h3>
+            <p>A scikit-learn pipeline trained on student survey data predicts a single continuous score for each submission.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature__icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Live predictions</h3>
+            <p>Your inputs are sent to the FastAPI <code>/predict</code> endpoint and the model's response is shown instantly.</p>
+          </article>
+        </div>
+
+        <div class="card disclaimer">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <p><strong>Important:</strong> predictions are statistical estimates for educational insight only. They are not a diagnosis. If you are concerned about your wellbeing, please talk to a qualified health professional.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <header class="section__head section__head--left">
+          <span class="eyebrow">Contact</span>
+          <h2>Questions or feedback?</h2>
+          <p>Send us a message and it will open in your email app.</p>
+        </header>
+
+        <form class="card contact__form" id="contactForm" novalidate>
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="cName">Name</label>
+              <input type="text" id="cName" placeholder="Your name" required />
+              <small class="error" data-error-for="cName" role="alert"></small>
+            </div>
+            <div class="field">
+              <label for="cEmail">Email</label>
+              <input type="email" id="cEmail" placeholder="you@example.com" required />
+              <small class="error" data-error-for="cEmail" role="alert"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" rows="4" placeholder="How can we help?" required></textarea>
+            <small class="error" data-error-for="cMessage" role="alert"></small>
+          </div>
+          <button type="submit" class="btn btn--primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="brand brand--light"><img src="assets/images/logo.svg" alt="" width="30" height="30" /><span>MindTrack <b>AI</b></span></a>
+      <p>&copy; <span id="year"></span> MindTrack AI. Predictions are not a clinical assessment.</p>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div class="toasts" id="toasts" aria-live="assertive" aria-atomic="false"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
