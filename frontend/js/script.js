@@ -8,7 +8,7 @@
 "use strict";
 
 /* ---------- Configuration ---------- */
-const API_URL = "http://127.0.0.1:8000/predict"; // FastAPI endpoint
+const API_URL = "https://mental-health-score-1lqg.onrender.com/predict"; // FastAPI endpoint
 const REQUEST_TIMEOUT_MS = 20000;                // abort slow requests
 const GAUGE_MAX = 10;                            // display-only: ring is drawn on a 0-10 scale
 const CONTACT_EMAIL = "you@example.com";        // TODO: replace with your real contact address
